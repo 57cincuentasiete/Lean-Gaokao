@@ -24,6 +24,15 @@ def main : IO Unit := do
       | .fail => "未通过"
     IO.println s!"{item.1}：{mark}"
   IO.println "公有领域节选由上面的逻辑检查判定。现代文全文未入库，Lean 核对的是已登记的支撑句。"
+  IO.println "阅读文章逻辑谬误核对："
+  for item in fallacyResults do
+    let mark := match item.2 with
+      | .noneFound => "未见逻辑谬误"
+      | .gap => "不能判定全文"
+      | .found => "发现逻辑谬误"
+    IO.println s!"{item.1}：{mark}"
+  IO.println "种植问答另有一处类比说“与教育儿童无异”，后文仍给出花树自身的养护理由。"
+  IO.println "考信录把故事衍生当作前提陈述；“虚言竟成实事”在上下文中指后人信以为真。"
   IO.println "底本核对："
   IO.println s!"一卷《左传》节选：{if excerptOf zuoExam zuoSource then "通过" else "未通过"}"
   IO.println s!"一卷《列女传》节选：{if excerptOf lieExam lieSource then "通过" else "未通过"}"
