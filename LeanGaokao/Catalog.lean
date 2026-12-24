@@ -103,15 +103,15 @@ def papers2020 : List CatalogPaper :=
   , neea 2020 .math "新高考I卷"
   , neea 2020 .math "新高考II卷"
   , neea 2020 .english "全国I卷"
-  , shaanxi2020 .english "全国II卷"
+  , shaanxi2020 .english "全国II卷" .someItemsChecked
   , neea 2020 .english "全国III卷"
   , neea 2020 .english "新高考I卷"
   , neea 2020 .english "新高考II卷"
   , neea 2020 .artsComposite "全国I卷"
-  , shaanxi2020 .artsComposite "全国II卷"
+  , shaanxi2020 .artsComposite "全国II卷" .someItemsChecked
   , neea 2020 .artsComposite "全国III卷"
   , neea 2020 .scienceComposite "全国I卷"
-  , shaanxi2020 .scienceComposite "全国II卷"
+  , shaanxi2020 .scienceComposite "全国II卷" .someItemsChecked
   , neea 2020 .scienceComposite "全国III卷"
   ]
 
@@ -182,6 +182,12 @@ def papers2023 : List CatalogPaper :=
   , neea 2023 .english "全国乙卷"
   , neea 2023 .english "新课标I卷"
   , neea 2023 .english "新课标II卷"
+  , neea 2023 .artsComposite "全国甲卷"
+  , neea 2023 .artsComposite "全国乙卷"
+  , neea 2023 .artsComposite "新课标卷"
+  , neea 2023 .scienceComposite "全国甲卷"
+  , neea 2023 .scienceComposite "全国乙卷"
+  , neea 2023 .scienceComposite "新课标卷"
   ]
 
 def papers2024 : List CatalogPaper :=
@@ -224,7 +230,7 @@ def catalog : List CatalogPaper :=
 def catalogIds : List String :=
   catalog.map CatalogPaper.id
 
-theorem catalog_count : catalog.length = 117 := by
+theorem catalog_count : catalog.length = 123 := by
   native_decide
 
 theorem catalog_ids_unique : catalogIds.eraseDups.length = catalogIds.length := by
