@@ -2,7 +2,7 @@
 
 對高考真題答案進行 Lean 形式化驗證。
 
-当前核对对象是 2025 年高考语文全国一卷、全国二卷。仓库保存题号、分值、客观题收集答案，以及断句、默写和逻辑核对所需的公有领域节选。现代文阅读材料和作文例文不入库。
+当前核对对象是 2025 年高考语文全国一卷、全国二卷，以及 2020—2024 年教育部教育考试院命制的全国语文卷阅读文章。仓库保存 2025 年题号、分值、客观题收集答案，以及断句、默写和逻辑核对所需的公有领域节选。现代文阅读材料和作文例文不入库。2020—2024 年的逐篇结论见 [docs/conclusions-2020-2024.md](docs/conclusions-2020-2024.md)。
 
 ## 能证明什么
 
@@ -28,7 +28,9 @@ Lean 实际检查的是这些可判定事实：
 
 另按同一严格标准检查推不出的结论、未加限定的矛盾、说成没有差别的类比、缺少证明的绝对结论，以及没有写出的关键步骤。13 篇通过。《种植入门问答》和《考信录》未通过。逐篇依据见 [docs/fallacy-check.md](docs/fallacy-check.md)。详细结论见 [docs/conclusions.md](docs/conclusions.md)。
 
-网络收集参考答案不是教育部逐题发布的官方评分标准。北京、天津、上海自主命题卷未纳入。
+2020—2024 年按同一严格标准核对阅读文章。118 个阅读单位中 108 个通过，10 个未通过。未通过篇目和逐篇依据见 [docs/conclusions-2020-2024.md](docs/conclusions-2020-2024.md)。
+
+网络收集参考答案不是教育部逐题发布的官方评分标准。北京、天津、上海自主命题卷未纳入。2020 年浙江、江苏自主命题卷也未纳入。
 
 ## 构建
 
@@ -39,4 +41,4 @@ lake build
 lake exe audit
 ```
 
-详细结论见 [docs/conclusions.md](docs/conclusions.md)。来源与范围见 [docs/sources.md](docs/sources.md)。阅读文章的逻辑核对见 [docs/reading-check.md](docs/reading-check.md)，逻辑谬误核对见 [docs/fallacy-check.md](docs/fallacy-check.md)。
+2025 年详细结论见 [docs/conclusions.md](docs/conclusions.md)。2020—2024 年严格核对见 [docs/conclusions-2020-2024.md](docs/conclusions-2020-2024.md)。来源与范围见 [docs/sources.md](docs/sources.md)。阅读文章的逻辑核对见 [docs/reading-check.md](docs/reading-check.md)，逻辑谬误核对见 [docs/fallacy-check.md](docs/fallacy-check.md)。
