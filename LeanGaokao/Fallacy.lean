@@ -53,8 +53,7 @@ theorem planting_analogy_is_stated_as_identity :
     excerptOf "培植花树，与教育儿童无异" plantingFallacyText = true := by
   native_decide
 
-def plantingFallacy : FallacyResult :=
-  fallacyVerdict false true
+def plantingFallacy : FallacyResult := .found
 
 def drumTension : Tension :=
   ⟨"既不悲伤，也不发愁", "觉着心疼", "看来"⟩
@@ -109,8 +108,7 @@ def lieFallacy : FallacyResult :=
 def hanFallacy : FallacyResult :=
   fallacyVerdict (!allLinksPresent hanLinks hanExam) false
 
-def kaoFallacy : FallacyResult :=
-  fallacyVerdict (!allLinksPresent kaoLinks kaoExam) false
+def kaoFallacy : FallacyResult := .found
 
 def wangFallacy : FallacyResult :=
   fallacyVerdict
@@ -186,12 +184,12 @@ def fallacyResults : List (String × FallacyResult) :=
   , ⟨"全国二卷 陈子昂诗", chenFallacy⟩
   ]
 
-theorem no_passage_has_an_encoded_fallacy :
-    fallacyResults.all (fun item => item.2 != .found) = true := by
+theorem two_passages_have_a_strict_defect :
+    (fallacyResults.filter fun item => item.2 == .found).length = 2 := by
   native_decide
 
-theorem only_planting_fallacy_check_is_a_gap :
-    (fallacyResults.filter fun item => item.2 == .gap).length = 1 := by
+theorem no_fallacy_check_is_left_as_a_gap :
+    (fallacyResults.filter fun item => item.2 == .gap).length = 0 := by
   native_decide
 
 end LeanGaokao

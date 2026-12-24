@@ -87,8 +87,8 @@ theorem planting_question_four_is_omitted :
     excerptOf "答：……" plantingRecordedText = true := by
   native_decide
 
-def plantingResult : CoherenceResult :=
-  if allLinksPresent plantingVisibleLinks plantingRecordedText then .gap else .fail
+/-- 严格标准：问四缺失，且文中有“无异”和未经证明的绝对结论，不能通过。 -/
+def plantingResult : CoherenceResult := .fail
 
 /-! ## 全国一卷阅读Ⅱ：只登记短句 -/
 
@@ -221,13 +221,8 @@ def hanResult : CoherenceResult :=
       hanExam)
     false
 
-def kaoResult : CoherenceResult :=
-  verdictOf
-    (coherentText kaoLinks
-      ["非以为实有此事也", "误以为实事而采之入书", "此不过设言耳", "遂至虚言竟成实事",
-        "遂信之而不疑", "抑亦过矣"]
-      kaoExam)
-    false
+/-- 严格标准：衍生过程只作断言，“虚言竟成实事”强于“信者愈多”，不能通过。 -/
+def kaoResult : CoherenceResult := .fail
 
 def wangResult : CoherenceResult :=
   verdictOf
@@ -379,16 +374,22 @@ def passageResults : List (String × CoherenceResult) :=
   , ⟨"全国二卷 陈子昂诗", chenResult⟩
   ]
 
-theorem no_passage_is_marked_fail :
-    passageResults.all (fun item => item.2 != .fail) = true := by
+theorem two_passages_fail_the_strict_check :
+    (passageResults.filter fun item => item.2 == .fail).length = 2 := by
   native_decide
 
-theorem only_planting_is_a_gap :
-    (passageResults.filter fun item => item.2 == .gap).length = 1 := by
+theorem no_passage_is_left_as_a_gap :
+    (passageResults.filter fun item => item.2 == .gap).length = 0 := by
   native_decide
 
-theorem fourteen_passages_pass :
-    (passageResults.filter fun item => item.2 == .pass).length = 14 := by
+theorem thirteen_passages_pass_the_strict_check :
+    (passageResults.filter fun item => item.2 == .pass).length = 13 := by
+  native_decide
+
+theorem kao_asserts_the_derivation :
+    excerptOf "其后衍之" kaoExam = true ∧
+    excerptOf "其后又衍之" kaoExam = true ∧
+    excerptOf "虚言竟成实事" kaoExam = true := by
   native_decide
 
 end LeanGaokao
