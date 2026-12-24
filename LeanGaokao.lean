@@ -4,3 +4,4 @@ import LeanGaokao.Dictation
 import LeanGaokao.Lexicon
 import LeanGaokao.Papers
 import LeanGaokao.Collate
+import LeanGaokao.Coherence

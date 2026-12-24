@@ -16,6 +16,7 @@ def main : IO Unit := do
   IO.println s!"二卷断句复原: {render vol2Marked vol2Key}"
   IO.println "已证明分值只包括断句题。默写、选择题和其他主观题见 README 的核对范围。"
   IO.println "阅读赏析、文言翻译示例和作文不能由这些定理判定为唯一正确答案。"
+  IO.println "以下底本核对不是本次阅读文章逻辑检查的结果。"
   IO.println "阅读文本核对："
   IO.println s!"一卷《左传》节选：{if excerptOf zuoExam zuoSource then "通过" else "未通过"}"
   IO.println s!"一卷《列女传》节选：{if excerptOf lieExam lieSource then "通过" else "未通过"}"
@@ -29,3 +30,10 @@ def main : IO Unit := do
   IO.println "一卷种植问答、鼓书艺人两篇未做全文入库核对。"
   IO.println "二卷信息类阅读两则材料未做全文入库核对。"
   IO.println "二卷《儒林外史》与维基文库本有又/倒、觉得/觉的等用字差异，未通过逐字核对。"
+  IO.println "阅读文章逻辑核对（不论是否与底本一致）："
+  for item in passageResults do
+    let mark := match item.2 with
+      | .pass => "通过"
+      | .gap => "不能判定全文"
+      | .fail => "未通过"
+    IO.println s!"{item.1}：{mark}"
