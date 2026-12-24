@@ -47,3 +47,15 @@ def main : IO Unit := do
   IO.println "一卷种植问答、鼓书艺人两篇未做全文入库核对。"
   IO.println "二卷信息类阅读两则材料未做全文入库核对。"
   IO.println "二卷《儒林外史》与维基文库本有又/倒、觉得/觉的等用字差异，未通过逐字核对。"
+  IO.println "2020-2025 试卷目录："
+  IO.println s!"已确认试卷 {catalog.length} 套，编号互异：{catalogIds.eraseDups.length == catalogIds.length}"
+  IO.println s!"陕西 2020 年公布参考答案的全国 II 卷：{(catalog.filter (fun paper => paper.keyStatus == .provincialReferenceAnswersPublished)).length} 套"
+  IO.println "2020 全国 II 卷理科数学，官方参考答案与重算结果："
+  IO.println s!"一致：{officialMath2020IIScience == recomputedMath2020IIScience}"
+  for item in recomputedMath2020IIScience do
+    IO.println s!"第 {item.1} 题：{item.2}"
+  IO.println "2025 全国一卷数学，已重算题目："
+  for item in math2025Vol1Checked do
+    IO.println s!"第 {item.1} 题：{item.2}"
+  IO.println "教育部教育考试院未发布全国卷逐题官方答案。其余已列入目录的试卷尚未逐题核对。"
+  IO.println "省级选考卷在核对范围内，但尚未逐卷列入，也尚未逐题核对。"
