@@ -6,3 +6,6 @@ import LeanGaokao.Papers
 import LeanGaokao.Collate
 import LeanGaokao.Coherence
 import LeanGaokao.Fallacy
+import LeanGaokao.Catalog
+import LeanGaokao.Math2025
+import LeanGaokao.Math2020
