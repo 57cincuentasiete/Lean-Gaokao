@@ -26,7 +26,7 @@ Lean 实际检查的是这些可判定事实：
 
 ## 阅读文章逻辑谬误核对
 
-另查各篇有没有推不出的结论、未加限定的矛盾、丢掉共同点的类比，或非此即彼的说法。没有一篇发现足以推翻其结论的逻辑谬误。《种植入门问答》因问四省略，全文不能判定。该篇“与教育儿童无异”把类比说得过满，但后文仍有花树自身的养护理由。逐篇依据见 [docs/fallacy-check.md](docs/fallacy-check.md)。
+另查各篇有没有推不出的结论、未加限定的矛盾、丢掉共同点的类比，或非此即彼的说法。没有一篇发现足以推翻其结论的逻辑谬误。《种植入门问答》因问四省略，全文不能判定。该篇“与教育儿童无异”把类比说得过满，但后文仍有花树自身的养护理由。逐篇依据见 [docs/fallacy-check.md](docs/fallacy-check.md)。详细结论见 [docs/conclusions.md](docs/conclusions.md)。
 
 网络收集参考答案不是教育部逐题发布的官方评分标准。北京、天津、上海自主命题卷未纳入。
 
@@ -39,4 +39,4 @@ lake build
 lake exe audit
 ```
 
-来源与范围见 [docs/sources.md](docs/sources.md)。阅读文章的逻辑核对见 [docs/reading-check.md](docs/reading-check.md)，逻辑谬误核对见 [docs/fallacy-check.md](docs/fallacy-check.md)。
+详细结论见 [docs/conclusions.md](docs/conclusions.md)。来源与范围见 [docs/sources.md](docs/sources.md)。阅读文章的逻辑核对见 [docs/reading-check.md](docs/reading-check.md)，逻辑谬误核对见 [docs/fallacy-check.md](docs/fallacy-check.md)。
